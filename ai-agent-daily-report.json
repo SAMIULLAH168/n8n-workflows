@@ -201,7 +201,7 @@
     "versionId": "13e7b83f-234c-4bdf-a047-1f75351e6471",
     "meta": {
       "templateCredsSetupCompleted": true,
-      "instanceId": "0665c2c7e43ce7782e33b1b37b0786e1460880b3572ac4568c3dae0a0baa3043"
+      "instanceId": "YOUR_INSTANCE_ID"
     },
     "nodeGroups": [],
     "id": "ZvCKJBwuEsu3Uvaw",
