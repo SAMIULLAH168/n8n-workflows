@@ -1,0 +1,62 @@
+{
+    "name": "webhook-data-processor",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "my-webhook",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.3,
+        "position": [
+          0,
+          0
+        ],
+        "id": "db7b3d42-69a5-4574-b81e-a53a1c256ad8",
+        "name": "Webhook",
+        "webhookId": "70a2004a-f209-4e27-9238-f6ad54dc2bb3"
+      },
+      {
+        "parameters": {
+          "mode": "raw",
+          "jsonOutput": "{\n  \"received_name\": \"{{ $json.body.name }}\",\n  \"received_message\": \"{{ $json.body.message }}\"\n}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          224,
+          0
+        ],
+        "id": "b8e4ee7c-14f8-4638-b2ad-05b3c8e70086",
+        "name": "Edit Fields"
+      }
+    ],
+    "pinData": {},
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "active": false,
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "versionId": "879fd322-feab-44ff-a655-65ed5a6a5f43",
+    "meta": {
+      "instanceId": "0665c2c7e43ce7782e33b1b37b0786e1460880b3572ac4568c3dae0a0baa3043"
+    },
+    "nodeGroups": [],
+    "id": "mS2gsSZprnU6ab3Z",
+    "tags": []
+  }

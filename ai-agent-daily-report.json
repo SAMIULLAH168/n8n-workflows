@@ -1,0 +1,209 @@
+{
+    "name": "ai-agent-daily-report",
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtHour": 8
+              }
+            ]
+          }
+        },
+        "id": "602e0cb8-f7c6-43e3-9000-f44afd1e3ec3",
+        "name": "Schedule Trigger",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          384,
+          288
+        ]
+      },
+      {
+        "parameters": {
+          "url": "https://jsonplaceholder.typicode.com/posts/1",
+          "options": {}
+        },
+        "id": "ce2e6a34-4479-4f23-8d65-1b28d58e89f8",
+        "name": "HTTP Request",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          144,
+          144
+        ]
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=You have access to an HTTP Request tool. Use it to fetch data if needed. \nHere is the data from the previous node:\nTitle: {{ $json.title }}\nBody: {{ $json.body }}\n\nSummarize this in one sentence.",
+          "options": {}
+        },
+        "id": "d1be07f3-8eb5-49c6-9525-146f031989cc",
+        "name": "AI Agent",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 3.1,
+        "position": [
+          368,
+          144
+        ]
+      },
+      {
+        "parameters": {
+          "modelName": "models/gemini-3.5-flash-lite",
+          "options": {}
+        },
+        "id": "2143b413-091f-43bb-99ef-23c6299c974b",
+        "name": "Google Gemini Chat Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+        "typeVersion": 1.2,
+        "position": [
+          240,
+          352
+        ],
+        "credentials": {
+          "googlePalmApi": {
+            "id": "09C20cWNPqJfiWK7",
+            "name": "Google Gemini(PaLM) Api account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "sessionIdType": "customKey",
+          "sessionKey": "daily-summary",
+          "contextWindowLength": 10
+        },
+        "id": "d9c5d1ee-4b8e-4b3e-8e1b-10f862a83f48",
+        "name": "Simple Memory",
+        "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+        "typeVersion": 1.4,
+        "position": [
+          432,
+          400
+        ]
+      },
+      {
+        "parameters": {
+          "toolDescription": "Fetch details of a post from JSONPlaceholder. Use this when the user asks about posts or data from the API.",
+          "url": "https://jsonplaceholder.typicode.com/posts/1",
+          "options": {}
+        },
+        "id": "e3306707-4751-4780-93ac-9b892d1dbf1f",
+        "name": "fetch_post",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "typeVersion": 4.5,
+        "position": [
+          528,
+          352
+        ]
+      },
+      {
+        "parameters": {
+          "sendTo": "samideveloper313@gmail.com",
+          "subject": "Hello World",
+          "emailType": "text",
+          "message": "=Title: {{ $('HTTP Request').item.json.title }}\n\nSummary: {{ $json.output }}",
+          "options": {}
+        },
+        "id": "dd2aef69-b6f3-4234-98fd-f700c5ce6514",
+        "name": "Send a message",
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.3,
+        "position": [
+          720,
+          144
+        ],
+        "webhookId": "256d27f8-3476-4828-af70-cbf3e5378cfd",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "XOORzC6X9jIRm5Bn",
+            "name": "Gmail account"
+          }
+        }
+      }
+    ],
+    "pinData": {},
+    "connections": {
+      "Schedule Trigger": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HTTP Request": {
+        "main": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "AI Agent": {
+        "main": [
+          [
+            {
+              "node": "Send a message",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Simple Memory": {
+        "ai_memory": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_memory",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "fetch_post": {
+        "ai_tool": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "active": false,
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "versionId": "13e7b83f-234c-4bdf-a047-1f75351e6471",
+    "meta": {
+      "templateCredsSetupCompleted": true,
+      "instanceId": "0665c2c7e43ce7782e33b1b37b0786e1460880b3572ac4568c3dae0a0baa3043"
+    },
+    "nodeGroups": [],
+    "id": "ZvCKJBwuEsu3Uvaw",
+    "tags": []
+  }
