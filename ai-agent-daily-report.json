@@ -64,7 +64,7 @@
         ],
         "credentials": {
           "googlePalmApi": {
-            "id": "09C20cWNPqJfiWK7",
+            "id": "YOUR-CREDENTIALS-ID",
             "name": "Google Gemini(PaLM) Api account"
           }
         }
@@ -101,7 +101,7 @@
       },
       {
         "parameters": {
-          "sendTo": "samideveloper313@gmail.com",
+          "sendTo": "YOUR-EMAIL",
           "subject": "Hello World",
           "emailType": "text",
           "message": "=Title: {{ $('HTTP Request').item.json.title }}\n\nSummary: {{ $json.output }}",
@@ -115,10 +115,10 @@
           720,
           144
         ],
-        "webhookId": "256d27f8-3476-4828-af70-cbf3e5378cfd",
+        "webhookId": "your-webhook-ID",
         "credentials": {
           "gmailOAuth2": {
-            "id": "XOORzC6X9jIRm5Bn",
+            "id": "YOUR-GMAIL-CREDENTIAL-ID",
             "name": "Gmail account"
           }
         }
